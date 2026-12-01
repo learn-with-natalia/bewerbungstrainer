@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch mit Natalia – Bewerbungs-Check im Café</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FCF9F4;
+            color: #2C2724;
+        }
+        .serif-title {
+            font-family: 'Lora', Georgia, serif;
+        }
+        .cafe-card {
+            background: #FFFFFF;
+            border: 1px solid #ECE4D8;
+            box-shadow: 0 10px 28px -10px rgba(44, 39, 36, 0.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <header class="border-b border-[#ECE4D8] bg-[#FFFFFF]/95 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#3E5A47] flex items-center justify-center serif-title font-bold text-xl text-[#FFFFFF] shadow-sm">N</div>
+                <div>
+                    <div class="serif-title font-bold text-[#2C2724] text-lg leading-tight">Deutsch mit Natalia</div>
+                    <div class="text-xs text-[#6E655F] font-medium">Bewerbungs-Check im Café · Prototyp</div>
+                </div>
+            </div>
+            <span class="text-xs bg-[#F8F4EC] text-[#3E5A47] border border-[#E3D9CA] px-3.5 py-1.5 rounded-full font-semibold">
+                Rolle: Auswahl-Check
+            </span>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-6 py-10">
+
+        <!-- Zielstelle -->
+        <div class="cafe-card rounded-3xl p-6 sm:p-8 mb-7 text-center">
+            <div class="inline-block text-xs font-bold bg-[#F8F4EC] text-[#3E5A47] border border-[#E3D9CA] px-3.5 py-1 rounded-full mb-2">
+                Gesucht: Projektkoordinator/in (m/w/d) im deutschen Mittelstand
+            </div>
+            <h1 class="serif-title text-2xl sm:text-3xl font-bold text-[#2C2724] mb-2">
+                Wen würdest du zum Gespräch einladen?
+            </h1>
+            <p class="text-sm text-[#6E655F] max-w-2xl mx-auto">
+                Schau dir die drei Bewerbungs-Entwürfe an, fülle das kurze 3-Punkte-Raster aus und klicke auf die Person, die dich am meisten überzeugt.
+            </p>
+        </div>
+
+        <!-- Kleines 3-Punkte-Raster -->
+        <div class="cafe-card rounded-3xl p-6 mb-7">
+            <h2 class="serif-title text-base font-bold text-[#2C2724] mb-3">
+                Dein schneller 3-Punkte-Check (optional zum Ausfüllen)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-[#FCF9F4] border border-[#ECE4D8] cursor-pointer">
+                    <input id="chk-1" type="checkbox" onchange="updateGridCount()" class="mt-0.5 accent-[#3E5A47]">
+                    <span><strong>1. Sprache & Ton:</strong> Klares Deutsch statt englischer Modewörter oder KI-Floskeln?</span>
+                </label>
+                <label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-[#FCF9F4] border border-[#ECE4D8] cursor-pointer">
+                    <input id="chk-2" type="checkbox" onchange="updateGridCount()" class="mt-0.5 accent-[#3E5A47]">
+                    <span><strong>2. Struktur & Auftritt:</strong> Übersichtlich aufgebaut und mit passendem Gesamtbild?</span>
+                </label>
+                <label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-[#FCF9F4] border border-[#ECE4D8] cursor-pointer">
+                    <input id="chk-3" type="checkbox" onchange="updateGridCount()" class="mt-0.5 accent-[#3E5A47]">
+                    <span><strong>3. Eigene Handschrift:</strong> Konkrete Erfahrungen erkennbar statt „Schablone von der Stange“?</span>
+                </label>
+            </div>
+            <div id="grid-status" class="text-xs text-[#6E655F] mt-3">
+                0 von 3 Kriterien abgehakt.
+            </div>
+        </div>
+
+        <!-- 3 Kandidaten -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-7">
+
+            <!-- Kandidat A -->
+            <div class="cafe-card rounded-3xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-[#2C5E7A] bg-[#F8F4EC] border border-[#E3D9CA] px-2.5 py-0.5 rounded-full">Entwurf A</span>
+                        <span class="text-[11px] text-[#8C7F75]">„Der KI-Blender“</span>
+                    </div>
+                    <h3 class="serif-title text-lg font-bold text-[#2C2724] mb-2">Alex M.</h3>
+                    <ul class="text-xs text-[#5C534E] space-y-2 mb-5">
+                        <li>• <strong>Auftritt:</strong> Kein Foto, wirkt sehr anonym</li>
+                        <li>• <strong>Textstil:</strong> „Visionärer Stakeholder-Enabler mit high-impact Mindset…“</li>
+                        <li>• <strong>Inhalt:</strong> Klingt glatt, aber kaum greifbare Ergebnisse</li>
+                    </ul>
+                </div>
+                <button onclick="chooseCandidate('A')" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-[#F8F4EC] hover:bg-[#EFE8DC] text-[#2C2724] border border-[#E3D9CA] transition">
+                    Entwurf A wählen
+                </button>
+            </div>
+
+            <!-- Kandidat B -->
+            <div class="cafe-card rounded-3xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-[#A85244] bg-[#F8F4EC] border border-[#E3D9CA] px-2.5 py-0.5 rounded-full">Entwurf B</span>
+                        <span class="text-[11px] text-[#8C7F75]">„Der Unsortierte“</span>
+                    </div>
+                    <h3 class="serif-title text-lg font-bold text-[#2C2724] mb-2">Samira K.</h3>
+                    <ul class="text-xs text-[#5C534E] space-y-2 mb-5">
+                        <li>• <strong>Auftritt:</strong> Urlaubs-Selfie, 3 Seiten Fließtext</li>
+                        <li>• <strong>Textstil:</strong> Mischmasch aus englischen und deutschen Begriffen</li>
+                        <li>• <strong>Inhalt:</strong> Viele Stationen, aber kein roter Faden zur Stelle</li>
+                    </ul>
+                </div>
+                <button onclick="chooseCandidate('B')" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-[#F8F4EC] hover:bg-[#EFE8DC] text-[#2C2724] border border-[#E3D9CA] transition">
+                    Entwurf B wählen
+                </button>
+            </div>
+
+            <!-- Kandidat C -->
+            <div class="cafe-card rounded-3xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-[#3E5A47] bg-[#F8F4EC] border border-[#E3D9CA] px-2.5 py-0.5 rounded-full">Entwurf C</span>
+                        <span class="text-[11px] text-[#8C7F75]">„Der Stimmige“</span>
+                    </div>
+                    <h3 class="serif-title text-lg font-bold text-[#2C2724] mb-2">Lukas B.</h3>
+                    <ul class="text-xs text-[#5C534E] space-y-2 mb-5">
+                        <li>• <strong>Auftritt:</strong> Ruhiges, passendes Porträt, 2 klare Seiten</li>
+                        <li>• <strong>Textstil:</strong> Sachliches, natürliches Deutsch mit konkreten Projekten</li>
+                        <li>• <strong>Inhalt:</strong> Passt gut zur Stelle – braucht noch Feinschliff im Profil</li>
+                    </ul>
+                </div>
+                <button onclick="chooseCandidate('C')" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-[#3E5A47] hover:bg-[#314738] text-white transition">
+                    Entwurf C wählen
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Feedback & Aha-Moment -->
+        <div id="result-box" class="hidden cafe-card rounded-3xl p-6 sm:p-8 mb-7">
+            <h3 id="result-title" class="serif-title text-xl font-bold text-[#2C2724] mb-2"></h3>
+            <p id="result-text" class="text-sm text-[#5C534E] mb-4"></p>
+            <div class="p-4 rounded-2xl bg-[#F8F4EC] border border-[#E3D9CA] text-xs text-[#2C2724]">
+                <strong>Wichtiger Punkt:</strong> Auch Entwurf C ist nur ein Beispiel. In echten Bewerbungen gibt es keine fertige Vorlage – es kommt darauf an, wie dein eigener Weg, dein Sprachniveau und deine Ziele zusammenpassen. Wenn du deinen Lebenslauf gemeinsam mit mir auf deine Situation abstimmen möchtest, schreib mir gern an
+                <span class="font-semibold">kontakt [at] natalia-dolisni.de</span>.
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-[#ECE4D8] py-6 text-center text-xs text-[#8C7F75]">
+        &copy; Learn with Natalia – Alle Rechte vorbehalten.
+    </footer>
+
+    <script>
+        function updateGridCount() {
+            const c1 = document.getElementById('chk-1').checked ? 1 : 0;
+            const c2 = document.getElementById('chk-2').checked ? 1 : 0;
+            const c3 = document.getElementById('chk-3').checked ? 1 : 0;
+            const total = c1 + c2 + c3;
+            document.getElementById('grid-status').textContent = `${total} von 3 Kriterien abgehakt.`;
+        }
+
+        function chooseCandidate(id) {
+            const box = document.getElementById('result-box');
+            const title = document.getElementById('result-title');
+            const text = document.getElementById('result-text');
+
+            box.classList.remove('hidden');
+
+            if (id === 'A') {
+                title.textContent = 'Entwurf A: Klingt nach Schablone, bleibt aber blass';
+                text.textContent = 'Große Worte und englische Buzzwords wirken auf den ersten Blick „professionell“, sagen aber wenig darüber aus, was die Person im Alltag wirklich tut. Viele merken erst beim Lesen, wie austauschbar generierte Texte klingen.';
+            } else if (id === 'B') {
+                title.textContent = 'Entwurf B: Viel Erfahrung, aber schwer greifbar';
+                text.textContent = 'Wenn Aufbau, Foto und Sprache nicht zusammenpassen, müssen Lesende zu viel selbst zusammensuchen. Gerade im deutschen Bewerbungsprozess hilft ein klarer, ruhiger roter Faden enorm.';
+            } else {
+                title.textContent = 'Entwurf C: Gute Basis – mit Raum für den letzten Schliff';
+                text.textContent = 'Klare Struktur, nachvollziehbare Ergebnisse und ein passender Ton machen es leicht, das Potenzial zu erkennen. Selbst gute Entwürfe gewinnen oft noch, wenn die eigene Geschichte noch gezielter auf die Wunschrolle zugeschnitten wird.';
+            }
+
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
