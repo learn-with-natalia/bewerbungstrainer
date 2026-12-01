@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deutsch mit Natalia – Die Bewerbungs-Klamottenkiste</title>
+    <title>Deutsch mit Natalia – Bewerbungs-Studio in 3 Leveln</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -22,19 +22,19 @@
             border: 1px solid #ECE4D8;
             box-shadow: 0 10px 28px -10px rgba(44, 39, 36, 0.05);
         }
-        .wardrobe-item {
+        .choice-btn {
             background: #FCF9F4;
             border: 2px solid #E6DDD0;
             transition: all 0.16s ease;
         }
-        .wardrobe-item:hover {
+        .choice-btn:hover {
             border-color: #3E5A47;
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
-        .wardrobe-item.picked {
+        .choice-btn.selected {
             background: #F2F7F4;
             border-color: #3E5A47;
-            box-shadow: 0 8px 18px -8px rgba(62, 90, 71, 0.3);
+            box-shadow: 0 6px 16px -8px rgba(62, 90, 71, 0.3);
         }
     </style>
 </head>
@@ -46,14 +46,14 @@
                 <div class="w-10 h-10 rounded-xl bg-[#3E5A47] flex items-center justify-center serif-title font-bold text-xl text-[#FFFFFF] shadow-sm">N</div>
                 <div>
                     <div class="serif-title font-bold text-[#2C2724] text-lg leading-tight">Deutsch mit Natalia</div>
-                    <div class="text-xs text-[#6E655F] font-medium">Bewerbungs-Klamottenkiste</div>
+                    <div class="text-xs text-[#6E655F] font-medium">Bewerbungs-Studio · CV, Anschreiben &amp; Interview</div>
                 </div>
             </div>
             <div class="flex items-center gap-3">
-                <span id="picked-count" class="text-xs bg-[#F8F4EC] text-[#3E5A47] border border-[#E3D9CA] px-3.5 py-1.5 rounded-full font-semibold">
-                    0 ausgewählt
+                <span id="level-badge" class="text-xs bg-[#F8F4EC] text-[#3E5A47] border border-[#E3D9CA] px-3.5 py-1.5 rounded-full font-semibold">
+                    Level 1 / 3 · CV
                 </span>
-                <button onclick="resetBox()" class="text-xs bg-[#F8F4EC] hover:bg-[#EFE8DC] text-[#5C534E] border border-[#E3D9CA] px-3.5 py-1.5 rounded-full font-semibold transition">
+                <button onclick="resetAll()" class="text-xs bg-[#F8F4EC] hover:bg-[#EFE8DC] text-[#5C534E] border border-[#E3D9CA] px-3.5 py-1.5 rounded-full font-semibold transition">
                     <i class="fa-solid fa-rotate-left mr-1"></i> Neu
                 </button>
             </div>
@@ -61,42 +61,24 @@
     </header>
 
     <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-8">
+        <div id="stage-container"></div>
 
-        <div class="text-center mb-7">
-            <h1 class="serif-title text-2xl sm:text-3xl font-bold text-[#2C2724]">
-                Stell dir deinen stimmigen Auftritt zusammen
-            </h1>
-            <p class="text-xs sm:text-sm text-[#6E655F] mt-1">
-                Klicke die Teile aus der Kiste an, die du für passend hältst – und drücke dann unten auf <strong>Check</strong>.
-            </p>
-        </div>
-
-        <!-- KLAMOTTENKISTE -->
-        <div class="cafe-card rounded-3xl p-6 mb-7">
-            <div id="wardrobe-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                <!-- Wird per JS gefüllt -->
+        <!-- ENDERGEBNIS -->
+        <div id="final-screen" class="hidden cafe-card rounded-3xl p-6 sm:p-8">
+            <div class="inline-flex items-center gap-2 bg-[#EAF2EC] border border-[#3E5A47]/40 text-[#3E5A47] text-xs font-bold px-4 py-1.5 rounded-full mb-3">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Auswertung abgeschlossen</span>
             </div>
+            <h1 id="final-title" class="serif-title text-2xl sm:text-3xl font-bold text-[#2C2724] mb-2"></h1>
+            <p id="final-summary" class="text-sm text-[#5C534E] mb-6"></p>
 
-            <div class="mt-7 pt-5 border-t border-[#ECE4D8] flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div id="selection-preview" class="text-xs text-[#6E655F]">
-                    Noch keine Teile gewählt.
-                </div>
-                <button onclick="runCheck()" class="w-full sm:w-auto px-7 py-3 rounded-2xl bg-[#3E5A47] hover:bg-[#314738] text-white font-bold text-sm transition shadow-sm">
-                    <i class="fa-solid fa-check mr-1.5"></i> Check
-                </button>
-            </div>
-        </div>
+            <div id="review-list" class="space-y-3 mb-7"></div>
 
-        <!-- AUSWERTUNG -->
-        <div id="check-result" class="hidden cafe-card rounded-3xl p-6 sm:p-8">
-            <h2 id="result-headline" class="serif-title text-xl sm:text-2xl font-bold text-[#2C2724] mb-3"></h2>
-            <div id="result-items" class="space-y-2.5 text-xs sm:text-sm mb-5"></div>
-            <div class="p-4 rounded-2xl bg-[#F8F4EC] border border-[#E3D9CA] text-xs text-[#2C2724]">
-                <strong>Wichtig:</strong> Eine Checkliste ersetzt nie deinen eigenen Weg. Wie dein Lebenslauf, dein Auftritt und deine Geschichte genau zusammenpassen, schauen wir uns im persönlichen Coaching individuell an – schreib mir gern an
+            <div class="p-4 rounded-2xl bg-[#F8F4EC] border border-[#E3D9CA] text-xs text-[#2C2724] leading-relaxed">
+                <strong>Dein Fazit:</strong> Kein Muster-Lebenslauf und keine KI-Schablone passt automatisch zu deinem Weg, deiner Sprache und deiner Zielstelle. Wenn du Fragen hast oder deinen Auftritt gemeinsam stimmig aufbauen möchtest, schreib mir gern an
                 <span class="font-semibold">kontakt [at] natalia-dolisni.de</span>.
             </div>
         </div>
-
     </main>
 
     <footer class="border-t border-[#ECE4D8] py-6 text-center text-xs text-[#8C7F75]">
@@ -104,192 +86,335 @@
     </footer>
 
     <script>
-        // Bilder liegen im Hauptverzeichnis des Repositories
+        // HIER NACH DEM ZUSCHNEIDEN DEINE DATEINAMEN EINTRAGEN (ohne verratende Namen!)
         const IMG_PREFIX = "";
+        const IMAGES = {
+            foto1: "Foto1 schlecht.png",
+            foto2: "Foto 2_ ok.png",
+            foto3: "Foto3_ok.png",
+            foto4: "Foto 4_schlecht.png",
+            foto5: "Foto 5_ok.png",
+            foto6: "Foto 6_schlecht.png",
+            foto7: "Foto7_ok.png",
+            cv1: "CV Unterschrift fehlt.png",
+            interviewCalm: "gut vorbereitet auf interview_online ruhiger HIntergrund.png",
+            interviewGlasses: "Foto vs Interview_ mit Brille.png"
+        };
 
-        const items = [
+        const levels = [
             {
-                id: "portrait-blue",
-                label: "Porträt Blau",
-                img: "Foto 2_ ok.png",
-                fallbackIcon: "fa-user-tie",
-                status: "good",
-                feedback: "Ruhiges, freundliches Porträt – wirkt klar und passend."
+                id: "cv",
+                badge: "Level 1 / 3 · CV",
+                title: "Level 1: Dein Lebenslauf (CV)",
+                subtitle: "Wähle das aus, was du für deinen Lebenslauf als stimmig ansiehst.",
+                questions: [
+                    {
+                        id: "cv-foto",
+                        type: "image",
+                        prompt: "1. Wähle ein Foto für deine Bewerbung:",
+                        options: [
+                            { id: "f1", label: "Motiv A", img: IMAGES.foto1, ok: false, note: "Schnappschüsse wirken im Bewerbungskontext oft zu locker." },
+                            { id: "f2", label: "Motiv B", img: IMAGES.foto2, ok: true, note: "Ruhig und freundlich – ein stimmiger Eindruck." },
+                            { id: "f4", label: "Motiv C", img: IMAGES.foto4, ok: false, note: "Zu viel Ablenkung lenkt vom Profil ab." },
+                            { id: "f5", label: "Motiv D", img: IMAGES.foto5, ok: true, note: "Klar und gepflegt – passt gut zu vielen Rollen." },
+                            { id: "f6", label: "Motiv E", img: IMAGES.foto6, ok: false, note: "Sehr informell – je nach Branche eher unpassend." },
+                            { id: "f7", label: "Motiv F", img: IMAGES.foto7, ok: true, note: "Freundlich und ruhiger Blick – wirkt einladend." }
+                        ]
+                    },
+                    {
+                        id: "cv-date",
+                        type: "single",
+                        prompt: "2. Wie sehen die Zeiträume im Lebenslauf aus?",
+                        options: [
+                            { id: "mm-jjjj", label: "a. MM/JJJJ – MM/JJJJ", ok: true, note: "Einheitlich im Format MM/JJJJ ist im deutschen CV besonders klar und übersichtlich." },
+                            { id: "jjjj", label: "b. JJJJ – JJJJ", ok: false, note: "Nur Jahreszahlen können Lücken oder kurze Stationen verschleiern." },
+                            { id: "tt-mm-jjjj", label: "c. TT/MM/JJJJ – TT/MM/JJJJ", ok: false, note: "Tagesgenaue Daten sind im CV meist zu kleinteilig." },
+                            { id: "empty", label: "d. Keine Daten (leeres Kästchen)", ok: false, note: "Ohne Zeiträume fehlt die zeitliche Orientierung." }
+                        ]
+                    },
+                    {
+                        id: "cv-sign",
+                        type: "single",
+                        prompt: "3. Welche Unterschrift passt am Ende?",
+                        options: [
+                            { id: "readable", label: "a. Eine leserliche Unterschrift (z. B. Max Mustermann)", ok: true, note: "Eine klare, leserliche Unterschrift wirkt verbindlich und sorgfältig." },
+                            { id: "none", label: "b. Keine Unterschrift (leeres Kästchen)", ok: false, note: "Je nach Branche wird ein sauberer Abschluss mit Ort, Datum und Unterschrift geschätzt." },
+                            { id: "scribble", label: "c. Krakelige Unterschrift", ok: false, note: "Sehr unleserliche Kürzel wirken oft hastig." }
+                        ]
+                    },
+                    {
+                        id: "cv-fields",
+                        type: "single",
+                        prompt: "4. Welche zusätzlichen Angaben gehören hinein?",
+                        options: [
+                            { id: "siblings", label: "a. Geschwister", ok: false, note: "Geschwister spielen für die Eignung auf die Stelle keine Rolle." },
+                            { id: "parents", label: "b. Eltern", ok: false, note: "Angaben zu den Eltern sind im modernen CV nicht nötig." },
+                            { id: "citizenship", label: "c. Staatsangehörigkeit / Visum bzw. Arbeitserlaubnis", ok: true, note: "Bei Bewerbungen aus dem Ausland ist die Arbeitserlaubnis/Visumssituation oft ein wichtiger Punkt." }
+                        ]
+                    },
+                    {
+                        id: "cv-lang",
+                        type: "single",
+                        prompt: "5. Welche Sprachkenntnisse sind wichtig?",
+                        options: [
+                            { id: "job-req", label: "a. Passend zu dem, was in der Stelle ausgeschrieben ist", ok: true, note: "Entscheidend ist, was die Stelle tatsächlich verlangt – und wie du es realistisch belegst." },
+                            { id: "b1-enough", label: "b. B1 reicht immer aus", ok: false, note: "Das hängt stark von Branche, Kundenkontakt und Stellenausschreibung ab." },
+                            { id: "need-c1", label: "c. Ohne C1 klappt es grundsätzlich nicht", ok: false, note: "Viele Stellen starten auch unter C1 – wichtig ist, dass das Niveau zur Aufgabe passt." }
+                        ]
+                    }
+                ]
             },
             {
-                id: "portrait-suit",
-                label: "Porträt Anzug",
-                img: "Foto 5_ok.png",
-                fallbackIcon: "fa-user-tie",
-                status: "good",
-                feedback: "Klassischer, ruhiger Auftritt – passt gut zu formelleren Rollen."
+                id: "resume",
+                badge: "Level 2 / 3 · Anschreiben",
+                title: "Level 2: Dein Anschreiben / Résumé",
+                subtitle: "Hier kannst du bei manchen Fragen auch mehrere Punkte anklicken.",
+                questions: [
+                    {
+                        id: "res-top",
+                        type: "multi",
+                        prompt: "1. Was kommt oben hin? (Mehrere Antworten möglich)",
+                        options: [
+                            { id: "my-addr", label: "a. Eigene Adresse", ok: true, note: "Absenderangaben gehören sauber nach oben." },
+                            { id: "company-addr", label: "b. Adresse der Firma", ok: true, note: "Die Empfängeradresse gehört ebenfalls nach oben." },
+                            { id: "no-addr", label: "c. Keine Adresse", ok: false, note: "Ohne Absender und Empfänger wirkt der Briefkopf unvollständig." },
+                            { id: "place-date", label: "d. Ort und Datum", ok: true, note: "Ort und Datum geben dem Anschreiben einen klaren Rahmen." }
+                        ]
+                    },
+                    {
+                        id: "res-intro",
+                        type: "single",
+                        prompt: "2. Was schreibst du im ersten Absatz?",
+                        options: [
+                            { id: "phrase", label: "a. Eine typische Anfangsfloskel", ok: false, note: "Standardfloskeln klingen austauschbar und verschenken den Einstieg." },
+                            { id: "source", label: "b. Wo ich die Stellenausschreibung gefunden habe (und Bezug zur Stelle)", ok: true, note: "Ein klarer Einstieg mit Bezug zur Stelle sorgt sofort für Orientierung." },
+                            { id: "values", label: "c. Ich erzähle über meine Werte und Gemeinsamkeiten mit dem Unternehmen", ok: true, note: "Passende Werte und Gemeinsamkeiten zeigen Haltung – solange sie konkret bleiben." }
+                        ]
+                    },
+                    {
+                        id: "res-body",
+                        type: "single",
+                        prompt: "3. Was kommt in den Hauptteil / 2. Absatz?",
+                        options: [
+                            { id: "all-skills", label: "a. Alle meine fachlichen Kompetenzen", ok: false, note: "Eine Liste aller Fähigkeiten wirkt schnell ungezielt." },
+                            { id: "matching-skills", label: "b. Fachliche Kompetenzen, die zur Stelle passen", ok: true, note: "Die Auswahl sollte gezielt zeigen, warum dein Profil zur Aufgabe passt." },
+                            { id: "company-value", label: "c. Kompetenzen, die dem Unternehmen durch mich zu mehr Erfolg verhelfen", ok: true, note: "Der Nutzen für das Team und das Unternehmen steht im Mittelpunkt." }
+                        ]
+                    },
+                    {
+                        id: "res-soft",
+                        type: "single",
+                        prompt: "4. Wie gehst du mit sozialen Kompetenzen um?",
+                        options: [
+                            { id: "punctuality", label: "a. Nur Pünktlichkeit nennen", ok: false, note: "Zu eng – meist braucht es ein stimmiges Gesamtbild." },
+                            { id: "teamwork", label: "b. Einfach nur „Teamkompetenz“ hinschreiben", ok: false, note: "Behauptungen ohne Beispiel wirken blass." },
+                            { id: "fit-role", label: "c. Die wählen, die zur Stelle passen – und mit Beispielen füllen", ok: true, note: "Passende Stärken mit konkreten Situationen wirken glaubwürdig." },
+                            { id: "invent", label: "d. Welche erfinden", ok: false, note: "Erfundene Stärken fallen im Gespräch schnell auf." }
+                        ]
+                    },
+                    {
+                        id: "res-sign",
+                        type: "single",
+                        prompt: "5. Wie schließt du das Anschreiben ab?",
+                        options: [
+                            { id: "hand-sign", label: "a. Mit Unterschrift (z. B. Max Mustermann)", ok: true, note: "Eine persönliche Unterschrift rundet das Anschreiben ab." },
+                            { id: "no-sign", label: "b. Keine Unterschrift", ok: false, note: "Ohne Abschluss wirkt es oft unfertig." },
+                            { id: "typed-name", label: "c. Einfach nur den Namen getippt (Max Mustermann)", ok: false, note: "Nur getippt wirkt im formellen Anschreiben oft weniger persönlich." }
+                        ]
+                    }
+                ]
             },
             {
-                id: "selfie-yellow",
-                label: "Selfie Jacke",
-                img: "Foto1 schlecht.png",
-                fallbackIcon: "fa-camera",
-                status: "bad",
-                feedback: "Zu locker wie ein Schnappschuss – für den deutschen CV meist unpassend."
-            },
-            {
-                id: "lipstick-phone",
-                label: "Handy & Lippenstift",
-                img: "Foto 4_schlecht.png",
-                fallbackIcon: "fa-mobile-screen",
-                status: "bad",
-                feedback: "Wirkt unruhig und abgelenkt – das lenkt vom eigentlichen Profil ab."
-            },
-            {
-                id: "waving-guy",
-                label: "Winkend",
-                img: "Foto 6_schlecht.png",
-                fallbackIcon: "fa-hand",
-                status: "caution",
-                feedback: "Sehr locker – je nach Branche kann das schnell zu informell wirken."
-            },
-            {
-                id: "cv-unsigned",
-                label: "CV-Blatt",
-                img: "CV Unterschrift fehlt.png",
-                fallbackIcon: "fa-file-lines",
-                status: "caution",
-                feedback: "Achte auf saubere Zeiträume (MM/JJJJ), klare Struktur und ob eine Unterschrift/Ort & Datum passt."
-            },
-            {
-                id: "online-calm",
-                label: "Online-Gespräch",
-                img: "gut vorbereitet auf interview_online ruhiger HIntergrund.png",
-                fallbackIcon: "fa-laptop",
-                status: "good",
-                feedback: "Ruhige Umgebung und Vorbereitung geben Sicherheit – und im Gespräch zählt neben Fakten auch deine Haltung und Zukunftsperspektive."
-            },
-            {
-                id: "interview-glasses",
-                label: "Gespräch mit Brille",
-                img: "Foto vs Interview_ mit Brille.png",
-                fallbackIcon: "fa-glasses",
-                status: "caution",
-                feedback: "Ein CV-Foto ist kein Gespräch – dort zählt, wie du deine Erfahrungen, Hürden und Ziele passend zum Unternehmen erzählst."
+                id: "interview",
+                badge: "Level 3 / 3 · Interview",
+                title: "Level 3: Das Gespräch",
+                subtitle: "Welche Aussagen und Bilder findest du für das Gespräch stimmig?",
+                questions: [
+                    {
+                        id: "int-cards",
+                        type: "multi",
+                        prompt: "1. Wähle die Punkte aus, die für dich im Gespräch passen:",
+                        options: [
+                            { id: "chaos-bg", label: "Chaotischer Hintergrund ist ok – es zählt ja nur der Inhalt", img: IMAGES.cv1, ok: false, note: "Ein unruhiger Hintergrund lenkt ab; ein ruhiger Rahmen hilft beiden Seiten." },
+                            { id: "calm-bg", label: "Ruhiger Hintergrund & gute Vorbereitung", img: IMAGES.interviewCalm, ok: true, note: "Ruhe, Technik-Check und Vorbereitung schaffen Sicherheit im Gespräch." },
+                            { id: "spontaneous", label: "Spontan bleiben ist ok – zu viel Vorbereitung bringt nur Stress", img: IMAGES.foto3, ok: false, note: "Ganz ohne Vorbereitung fehlt oft der rote Faden für Rückfragen." },
+                            { id: "prep-deep", label: "Gute Vorbereitung: Je besser ich mich und das Unternehmen kenne, desto besser", img: IMAGES.interviewGlasses, ok: true, note: "Wer sich und das Unternehmen kennt, kann Hürden, Haltung und Zukunftspläne passend verbinden." },
+                            { id: "look-diff", label: "Ich muss im Gespräch nicht so aussehen wie auf dem Bewerbungsfoto", img: IMAGES.foto7, ok: false, note: "Ein stimmiges, aktuelles Foto sorgt für Wiedererkennung – es geht aber nicht um Verstellung." }
+                        ]
+                    }
+                ]
             }
         ];
 
-        const selectedIds = new Set();
+        let currentLevelIdx = 0;
+        const answers = {}; // questionId -> Set of optionIds
 
-        function renderGrid() {
-            const grid = document.getElementById("wardrobe-grid");
-            grid.innerHTML = "";
+        function renderLevel() {
+            document.getElementById("final-screen").classList.add("hidden");
+            const container = document.getElementById("stage-container");
+            container.classList.remove("hidden");
 
-            items.forEach(item => {
-                const isPicked = selectedIds.has(item.id);
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = `wardrobe-item rounded-2xl p-4 flex flex-col items-center text-center gap-2.5 ${isPicked ? "picked" : ""}`;
-                btn.onclick = () => toggleItem(item.id);
+            const lvl = levels[currentLevelIdx];
+            document.getElementById("level-badge").textContent = lvl.badge;
 
-                const imgSrc = IMG_PREFIX + item.img;
-                btn.innerHTML = `
-                    <div class="w-24 h-24 rounded-xl bg-white border border-[#ECE4D8] flex items-center justify-center overflow-hidden relative">
-                        <img
-                            src="${imgSrc}"
-                            alt="${item.label}"
-                            class="w-full h-full object-contain"
-                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                        >
-                        <div style="display:none;" class="w-full h-full items-center justify-center text-2xl text-[#8C7F75]">
-                            <i class="fa-solid ${item.fallbackIcon}"></i>
-                        </div>
-                    </div>
-                    <span class="text-xs font-semibold text-[#2C2724]">${item.label}</span>
-                `;
-                grid.appendChild(btn);
-            });
+            let html = `
+                <div class="cafe-card rounded-3xl p-6 sm:p-8 mb-6">
+                    <div class="text-xs font-bold text-[#3E5A47] uppercase tracking-wider mb-1">${lvl.badge}</div>
+                    <h1 class="serif-title text-2xl sm:text-3xl font-bold text-[#2C2724] mb-1">${lvl.title}</h1>
+                    <p class="text-xs sm:text-sm text-[#6E655F]">${lvl.subtitle}</p>
+                </div>
+                <div class="space-y-5">
+            `;
 
-            updateCounter();
-        }
+            lvl.questions.forEach(q => {
+                if (!answers[q.id]) answers[q.id] = new Set();
+                const pickedSet = answers[q.id];
 
-        function toggleItem(id) {
-            if (selectedIds.has(id)) {
-                selectedIds.delete(id);
-            } else {
-                selectedIds.add(id);
-            }
-            document.getElementById("check-result").classList.add("hidden");
-            renderGrid();
-        }
+                html += `<div class="cafe-card rounded-3xl p-6">`;
+                html += `<h2 class="serif-title text-base sm:text-lg font-bold text-[#2C2724] mb-4">${q.prompt}</h2>`;
 
-        function updateCounter() {
-            const n = selectedIds.size;
-            document.getElementById("picked-count").textContent = `${n} ausgewählt`;
-            const preview = document.getElementById("selection-preview");
-            if (n === 0) {
-                preview.textContent = "Noch keine Teile gewählt.";
-            } else {
-                const names = items.filter(i => selectedIds.has(i.id)).map(i => i.label);
-                preview.textContent = "Auswahl: " + names.join(", ");
-            }
-        }
-
-        function runCheck() {
-            const resultBox = document.getElementById("check-result");
-            const headline = document.getElementById("result-headline");
-            const list = document.getElementById("result-items");
-            list.innerHTML = "";
-
-            if (selectedIds.size === 0) {
-                headline.textContent = "Du hast noch nichts aus der Kiste genommen";
-                list.innerHTML = `<p class="text-[#5C534E]">Klicke oben erst ein paar Karten an, die du für deinen Auftritt wählen würdest, und drücke dann auf <strong>Check</strong>.</p>`;
-                resultBox.classList.remove("hidden");
-                return;
-            }
-
-            const chosen = items.filter(i => selectedIds.has(i.id));
-            const hasBadOrCaution = chosen.some(i => i.status !== "good");
-
-            if (!hasBadOrCaution) {
-                headline.textContent = "Stimmige Auswahl – mit Raum für deinen eigenen Feinschliff";
-            } else {
-                headline.textContent = "Hier gibt es noch Punkte zum Nachjustieren";
-            }
-
-            chosen.forEach(item => {
-                const row = document.createElement("div");
-                let badgeColor = "text-[#3E5A47] bg-[#EAF2EC] border-[#3E5A47]/30";
-                let icon = "fa-circle-check";
-                let statusLabel = "Passt";
-
-                if (item.status === "caution") {
-                    badgeColor = "text-[#7A5A24] bg-[#FBF4E4] border-[#C9A25B]/40";
-                    icon = "fa-triangle-exclamation";
-                    statusLabel = "Prüfen";
-                } else if (item.status === "bad") {
-                    badgeColor = "text-[#A85244] bg-[#FBECE9] border-[#A85244]/30";
-                    icon = "fa-circle-xmark";
-                    statusLabel = "Eher unpassend";
+                if (q.type === "image") {
+                    html += `<div class="grid grid-cols-2 sm:grid-cols-3 gap-4">`;
+                    q.options.forEach(opt => {
+                        const isSel = pickedSet.has(opt.id);
+                        html += `
+                            <button type="button" onclick="pickOption('${q.id}', '${opt.id}', 'single')" class="choice-btn rounded-2xl p-4 flex flex-col items-center text-center gap-2.5 ${isSel ? "selected" : ""}">
+                                <div class="w-24 h-24 rounded-xl bg-white border border-[#ECE4D8] flex items-center justify-center overflow-hidden">
+                                    <img src="${IMG_PREFIX + opt.img}" alt="${opt.label}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div style="display:none;" class="w-full h-full items-center justify-center text-xl text-[#8C7F75]"><i class="fa-regular fa-image"></i></div>
+                                </div>
+                                <span class="text-xs font-semibold text-[#2C2724]">${opt.label}</span>
+                            </button>
+                        `;
+                    });
+                    html += `</div>`;
+                } else {
+                    const gridClass = q.options.some(o => o.img) ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "grid grid-cols-1 sm:grid-cols-2 gap-2.5";
+                    html += `<div class="${gridClass}">`;
+                    q.options.forEach(opt => {
+                        const isSel = pickedSet.has(opt.id);
+                        html += `
+                            <button type="button" onclick="pickOption('${q.id}', '${opt.id}', '${q.type}')" class="choice-btn rounded-2xl p-3.5 text-left flex items-center gap-3 ${isSel ? "selected" : ""}">
+                                ${opt.img ? `
+                                    <div class="w-14 h-14 shrink-0 rounded-xl bg-white border border-[#ECE4D8] flex items-center justify-center overflow-hidden">
+                                        <img src="${IMG_PREFIX + opt.img}" alt="${opt.label}" class="w-full h-full object-cover" onerror="this.style.display='none';">
+                                    </div>
+                                ` : `
+                                    <span class="w-5 h-5 shrink-0 rounded-full border ${isSel ? "bg-[#3E5A47] border-[#3E5A47] text-white" : "border-[#CBBFA8] bg-white"} flex items-center justify-center text-[10px]">
+                                        ${isSel ? '<i class="fa-solid fa-check"></i>' : ""}
+                                    </span>
+                                `}
+                                <span class="text-xs sm:text-sm font-medium text-[#2C2724]">${opt.label}</span>
+                            </button>
+                        `;
+                    });
+                    html += `</div>`;
                 }
 
-                row.className = `p-3.5 rounded-2xl border ${badgeColor} flex items-start gap-3`;
-                row.innerHTML = `
-                    <i class="fa-solid ${icon} mt-0.5"></i>
-                    <div>
-                        <span class="font-bold">${item.label} (${statusLabel}):</span>
-                        <span>${item.feedback}</span>
-                    </div>
-                `;
-                list.appendChild(row);
+                html += `</div>`;
             });
 
-            resultBox.classList.remove("hidden");
-            resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            const isLast = currentLevelIdx === levels.length - 1;
+            html += `
+                <div class="flex items-center justify-between pt-2">
+                    ${currentLevelIdx > 0
+                        ? `<button type="button" onclick="prevLevel()" class="px-5 py-3 rounded-2xl bg-[#F8F4EC] hover:bg-[#EFE8DC] text-[#5C534E] border border-[#E3D9CA] text-xs sm:text-sm font-semibold transition">&larr; Zurück</button>`
+                        : `<span></span>`
+                    }
+                    <button type="button" onclick="${isLast ? "showFinal()" : "nextLevel()"}" class="px-7 py-3 rounded-2xl bg-[#3E5A47] hover:bg-[#314738] text-white text-xs sm:text-sm font-bold transition shadow-sm">
+                        ${isLast ? "Auswertung anzeigen" : "Nächstes Level →"}
+                    </button>
+                </div>
+            </div>`;
+
+            container.innerHTML = html;
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        function resetBox() {
-            selectedIds.clear();
-            document.getElementById("check-result").classList.add("hidden");
-            renderGrid();
+        function pickOption(qId, optId, mode) {
+            if (!answers[qId]) answers[qId] = new Set();
+            const set = answers[qId];
+
+            if (mode === "single") {
+                set.clear();
+                set.add(optId);
+            } else {
+                if (set.has(optId)) set.delete(optId);
+                else set.add(optId);
+            }
+            renderLevel();
         }
 
-        renderGrid();
+        function nextLevel() {
+            if (currentLevelIdx < levels.length - 1) {
+                currentLevelIdx++;
+                renderLevel();
+            }
+        }
+
+        function prevLevel() {
+            if (currentLevelIdx > 0) {
+                currentLevelIdx--;
+                renderLevel();
+            }
+        }
+
+        function showFinal() {
+            document.getElementById("stage-container").classList.add("hidden");
+            const finalScreen = document.getElementById("final-screen");
+            finalScreen.classList.remove("hidden");
+
+            const reviewList = document.getElementById("review-list");
+            reviewList.innerHTML = "";
+
+            let totalPicked = 0;
+            let goodPicked = 0;
+
+            levels.forEach(lvl => {
+                lvl.questions.forEach(q => {
+                    const pickedIds = Array.from(answers[q.id] || []);
+                    const chosenOpts = q.options.filter(o => pickedIds.includes(o.id));
+
+                    const card = document.createElement("div");
+                    card.className = "p-4 rounded-2xl bg-[#FCF9F4] border border-[#ECE4D8] text-xs sm:text-sm";
+
+                    if (chosenOpts.length === 0) {
+                        card.innerHTML = `<div class="font-bold text-[#2C2724] mb-1">${q.prompt}</div><div class="text-[#8C7F75]">Nicht beantwortet.</div>`;
+                        reviewList.appendChild(card);
+                        return;
+                    }
+
+                    let inner = `<div class="font-bold text-[#2C2724] mb-2">${q.prompt}</div><div class="space-y-1.5">`;
+                    chosenOpts.forEach(opt => {
+                        totalPicked++;
+                        if (opt.ok) goodPicked++;
+                        const icon = opt.ok
+                            ? `<i class="fa-solid fa-circle-check text-[#3E5A47]"></i>`
+                            : `<i class="fa-solid fa-circle-exclamation text-[#A85244]"></i>`;
+                        inner += `<div class="flex items-start gap-2 text-xs text-[#5C534E]">${icon}<span><strong>${opt.label}:</strong> ${opt.note}</span></div>`;
+                    });
+                    inner += `</div>`;
+                    card.innerHTML = inner;
+                    reviewList.appendChild(card);
+                });
+            });
+
+            document.getElementById("final-title").textContent = "Dein Überblick aus allen 3 Leveln";
+            document.getElementById("final-summary").textContent =
+                totalPicked > 0
+                    ? `Du hast ${totalPicked} Auswahlpunkte getroffen – davon passen ${goodPicked} bereits gut, bei anderen lohnt sich noch ein genauer Blick.`
+                    : "Du kannst jederzeit zurückgehen und deine Auswahl testen.";
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function resetAll() {
+            currentLevelIdx = 0;
+            Object.keys(answers).forEach(k => delete answers[k]);
+            renderLevel();
+        }
+
+        renderLevel();
     </script>
 </body>
 </html>
