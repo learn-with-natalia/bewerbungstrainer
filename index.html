@@ -68,7 +68,7 @@
                 Mach deine Bewerbung fit für Deutschland!
             </h1>
             <p class="text-xs sm:text-sm text-[#6E655F] mt-1">
-                Klicke dich durch 3 kurze Runden. Wie sieht der perfekte CV aus?
+                Klicke dich durch 3 kurze Runden. Wie sieht ein stimmiger Auftritt aus?
             </p>
         </div>
 
@@ -76,35 +76,32 @@
         <div id="round-1" class="space-y-5">
             <div class="cafe-card rounded-3xl p-6">
                 <div class="text-xs font-bold text-[#3E5A47] uppercase tracking-wider mb-1">Runde 1 von 3</div>
-                <h3 class="serif-title text-xl font-bold text-[#2C2724] mb-5">Das Bewerbungsfoto – ein No-Go oder Must-Have?</h3>
-                
+                <h3 class="serif-title text-xl font-bold text-[#2C2724] mb-5">Das Bewerbungsfoto – was passt, was eher nicht?</h3>
+
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <!-- Option A: Schlecht -->
                     <button onclick="handleChoice('1', 'bad', this)" class="tile-btn rounded-2xl p-5 flex flex-col items-center text-center gap-3">
-                        <div class="w-24 h-24 rounded-2xl bg-[#FBECE9] text-[#A85244] border-4 border-[#A85244]/20 flex items-center justify-center text-4xl overflow-hidden">
-                            <i class="fa-solid fa-umbrella-beach"></i>
+                        <div class="w-28 h-28 rounded-2xl bg-[#FFFFFF] border-2 border-[#E6DDD0] flex items-center justify-center overflow-hidden">
+                            <img src="img/Foto1 schlecht.png" alt="Unpassendes Foto" class="w-full h-full object-contain">
                         </div>
-                        <span class="text-xs font-semibold text-[#2C2724]">Ein Selfie vom Strand</span>
+                        <span class="text-xs font-semibold text-[#2C2724]">Lockeres Selfie</span>
                     </button>
 
-                     <!-- Option B: Ungünstig -->
                     <button onclick="handleChoice('1', 'generic', this)" class="tile-btn rounded-2xl p-5 flex flex-col items-center text-center gap-3">
-                        <div class="w-24 h-24 rounded-2xl bg-[#F4EFE6] text-[#7A7068] border-4 border-[#7A7068]/20 flex items-center justify-center text-4xl overflow-hidden">
-                            <i class="fa-solid fa-user-slash"></i>
+                        <div class="w-28 h-28 rounded-2xl bg-[#FFFFFF] border-2 border-[#E6DDD0] flex items-center justify-center overflow-hidden">
+                            <img src="img/Foto 4_schlecht.jpg" alt="Unruhiges Foto" class="w-full h-full object-contain">
                         </div>
-                        <span class="text-xs font-semibold text-[#2C2724]">Kein Foto</span>
+                        <span class="text-xs font-semibold text-[#2C2724]">Unruhiger Eindruck</span>
                     </button>
 
-                     <!-- Option C: Gut -->
                     <button onclick="handleChoice('1', 'good', this)" class="tile-btn rounded-2xl p-5 flex flex-col items-center text-center gap-3">
-                        <div class="w-24 h-24 rounded-2xl bg-[#EAF2EC] text-[#3E5A47] border-4 border-[#3E5A47]/30 flex items-center justify-center text-4xl overflow-hidden">
-                           <i class="fa-solid fa-user-tie"></i>
+                        <div class="w-28 h-28 rounded-2xl bg-[#FFFFFF] border-2 border-[#E6DDD0] flex items-center justify-center overflow-hidden">
+                            <img src="img/Foto 2_ ok.png" alt="Passendes Porträt" class="w-full h-full object-contain">
                         </div>
-                        <span class="text-xs font-semibold text-[#2C2724]">Ein ruhiges Business-Porträt</span>
+                        <span class="text-xs font-semibold text-[#2C2724]">Ruhiges Porträt</span>
                     </button>
                 </div>
             </div>
-            <!-- Feedback-Kasten Runde 1 (versteckt) -->
+
             <div id="feedback-1" class="hidden cafe-card rounded-3xl p-5 border-l-4">
                 <h4 id="fb-title-1" class="font-bold text-sm mb-1"></h4>
                 <p id="fb-text-1" class="text-xs text-[#5C534E] mb-3"></p>
@@ -114,39 +111,36 @@
             </div>
         </div>
 
-         <!-- RUNDE 2: Der Aufbau -->
+        <!-- RUNDE 2: Der Lebenslauf -->
         <div id="round-2" class="hidden space-y-5">
             <div class="cafe-card rounded-3xl p-6">
                 <div class="text-xs font-bold text-[#3E5A47] uppercase tracking-wider mb-1">Runde 2 von 3</div>
-                <h3 class="serif-title text-xl font-bold text-[#2C2724] mb-5">Wie strukturiere ich den tabellarischen Lebenslauf am besten?</h3>
-                
+                <h3 class="serif-title text-xl font-bold text-[#2C2724] mb-5">Lebenslauf &amp; Details – worauf achten viele?</h3>
+
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <!-- Option A: Schlecht -->
                     <button onclick="handleChoice('2', 'bad', this)" class="tile-btn rounded-2xl p-5 flex flex-col items-center text-center gap-3">
-                        <div class="w-24 h-24 rounded-2xl bg-[#FBECE9] text-[#A85244] border-4 border-[#A85244]/20 flex items-center justify-center text-3xl p-3 overflow-hidden">
-                            <i class="fa-solid fa-align-justify"></i>
+                        <div class="w-28 h-28 rounded-2xl bg-[#FFFFFF] border-2 border-[#E6DDD0] flex items-center justify-center overflow-hidden">
+                            <img src="img/CV Unterschrift fehlt.png" alt="Lebenslauf ohne Unterschrift" class="w-full h-full object-contain">
                         </div>
-                        <span class="text-xs font-semibold text-[#2C2724]">Alles chronologisch ab der Schule</span>
+                        <span class="text-xs font-semibold text-[#2C2724]">Unterschrift &amp; Feinschliff fehlen</span>
                     </button>
 
-                    <!-- Option B: Ungünstig -->
                     <button onclick="handleChoice('2', 'generic', this)" class="tile-btn rounded-2xl p-5 flex flex-col items-center text-center gap-3">
-                        <div class="w-24 h-24 rounded-2xl bg-[#EBF1F5] text-[#2C5E7A] border-4 border-[#2C5E7A]/20 flex items-center justify-center text-3xl p-3 overflow-hidden">
-                            <i class="fa-solid fa-robot"></i>
+                        <div class="w-28 h-28 rounded-2xl bg-[#FFFFFF] border-2 border-[#E6DDD0] flex items-center justify-center overflow-hidden">
+                            <img src="img/Foto 6_schlecht.png" alt="Zu lockere Wirkung" class="w-full h-full object-contain">
                         </div>
-                        <span class="text-xs font-semibold text-[#2C2724]">Eine glatte KI-Vorlage</span>
+                        <span class="text-xs font-semibold text-[#2C2724]">Zu locker &amp; beliebig</span>
                     </button>
 
-                     <!-- Option C: Gut -->
                     <button onclick="handleChoice('2', 'good', this)" class="tile-btn rounded-2xl p-5 flex flex-col items-center text-center gap-3">
-                        <div class="w-24 h-24 rounded-2xl bg-[#EAF2EC] text-[#3E5A47] border-4 border-[#3E5A47]/30 flex items-center justify-center text-3xl p-3 overflow-hidden">
-                            <i class="fa-solid fa-list-check"></i>
+                        <div class="w-28 h-28 rounded-2xl bg-[#FFFFFF] border-2 border-[#E6DDD0] flex items-center justify-center overflow-hidden">
+                            <img src="img/Foto 5_ok.png" alt="Klarer Auftritt" class="w-full h-full object-contain">
                         </div>
-                        <span class="text-xs font-semibold text-[#2C2724]">2 klare Seiten (CV gut strukturiert)</span>
+                        <span class="text-xs font-semibold text-[#2C2724]">Klar &amp; stimmig aufgebaut</span>
                     </button>
                 </div>
             </div>
-            <!-- Feedback-Kasten Runde 2 (versteckt) -->
+
             <div id="feedback-2" class="hidden cafe-card rounded-3xl p-5 border-l-4">
                 <h4 id="fb-title-2" class="font-bold text-sm mb-1"></h4>
                 <p id="fb-text-2" class="text-xs text-[#5C534E] mb-3"></p>
@@ -156,39 +150,36 @@
             </div>
         </div>
 
-         <!-- RUNDE 3: Das Gespräch -->
+        <!-- RUNDE 3: Das Gespräch -->
         <div id="round-3" class="hidden space-y-5">
             <div class="cafe-card rounded-3xl p-6">
                 <div class="text-xs font-bold text-[#3E5A47] uppercase tracking-wider mb-1">Runde 3 von 3</div>
-                <h3 class="serif-title text-xl font-bold text-[#2C2724] mb-5">Online-Vorstellungsgespräch – wie trete ich souverän auf?</h3>
-                
+                <h3 class="serif-title text-xl font-bold text-[#2C2724] mb-5">Gespräch &amp; Vorbereitung – was macht den Unterschied?</h3>
+
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <!-- Option A: Schlecht -->
                     <button onclick="handleChoice('3', 'bad', this)" class="tile-btn rounded-2xl p-5 flex flex-col items-center text-center gap-3">
-                         <div class="w-24 h-24 rounded-2xl bg-[#FBECE9] text-[#A85244] border-4 border-[#A85244]/20 flex items-center justify-center text-3xl p-3 overflow-hidden">
-                             <i class="fa-solid fa-people-arrows"></i>
+                        <div class="w-28 h-28 rounded-2xl bg-[#FFFFFF] border-2 border-[#E6DDD0] flex items-center justify-center overflow-hidden">
+                            <img src="img/Foto3_ok.png" alt="Porträt-Ansicht" class="w-full h-full object-contain">
                         </div>
-                        <span class="text-xs font-semibold text-[#2C2724]">Unruhiger Hintergrund & Co.</span>
+                        <span class="text-xs font-semibold text-[#2C2724]">Nur über harte Fakten reden</span>
                     </button>
 
-                     <!-- Option B: Ungünstig -->
                     <button onclick="handleChoice('3', 'generic', this)" class="tile-btn rounded-2xl p-5 flex flex-col items-center text-center gap-3">
-                         <div class="w-24 h-24 rounded-2xl bg-[#F4EFE6] text-[#7A7068] border-4 border-[#7A7068]/20 flex items-center justify-center text-3xl p-3 overflow-hidden">
-                            <i class="fa-regular fa-comment-dots"></i>
+                        <div class="w-28 h-28 rounded-2xl bg-[#FFFFFF] border-2 border-[#E6DDD0] flex items-center justify-center overflow-hidden">
+                            <img src="img/Foto7_ok.png" alt="Freundliches Porträt" class="w-full h-full object-contain">
                         </div>
-                        <span class="text-xs font-semibold text-[#2C2724]">Nur über harte Fakten sprechen</span>
+                        <span class="text-xs font-semibold text-[#2C2724]">Schablone statt eigener Story</span>
                     </button>
 
-                     <!-- Option C: Gut -->
                     <button onclick="handleChoice('3', 'good', this)" class="tile-btn rounded-2xl p-5 flex flex-col items-center text-center gap-3">
-                        <div class="w-24 h-24 rounded-2xl bg-[#EAF2EC] text-[#3E5A47] border-4 border-[#3E5A47]/30 flex items-center justify-center text-3xl p-3 overflow-hidden">
-                            <i class="fa-solid fa-feather-pointed"></i>
+                        <div class="w-28 h-28 rounded-2xl bg-[#FFFFFF] border-2 border-[#E6DDD0] flex items-center justify-center overflow-hidden">
+                            <img src="img/gut vorbereitet auf interview_online ruhiger HIntergrund.png" alt="Ruhig vorbereitetes Online-Gespräch" class="w-full h-full object-contain">
                         </div>
-                        <span class="text-xs font-semibold text-[#2C2724]">Ruhige Atmosphäre & echte Haltung</span>
+                        <span class="text-xs font-semibold text-[#2C2724]">Ruhige Vorbereitung &amp; Haltung</span>
                     </button>
                 </div>
             </div>
-            <!-- Feedback-Kasten Runde 3 (versteckt) -->
+
             <div id="feedback-3" class="hidden cafe-card rounded-3xl p-5 border-l-4">
                 <h4 id="fb-title-3" class="font-bold text-sm mb-1"></h4>
                 <p id="fb-text-3" class="text-xs text-[#5C534E] mb-3"></p>
@@ -198,17 +189,17 @@
             </div>
         </div>
 
-        <!-- FINALES ERGEBNIS (versteckt) -->
+        <!-- FINALES ERGEBNIS -->
         <div id="final-result" class="hidden cafe-card rounded-3xl p-8 text-center">
             <div class="inline-flex items-center gap-2 bg-[#EAF2EC] border border-[#3E5A47]/40 text-[#3E5A47] text-xs font-bold px-4 py-1.5 rounded-full mb-4">
-                 <i class="fa-solid fa-seedling"></i>
+                <i class="fa-solid fa-seedling"></i>
                 <span>Geschafft!</span>
             </div>
             <h2 class="serif-title text-2xl sm:text-3xl font-bold text-[#2C2724] mb-3">Dein Bewerbungs-Check</h2>
             <p class="text-sm text-[#5C534E] max-w-md mx-auto mb-7">
-                Jede Runde hat dir einen kleinen Einblick in die Feinheiten gegeben, worauf es bei einer erfolgreichen Bewerbung ankommt. Der größte Fehler ist, zu denken, dass ein generierter Standard-Lebenslauf reicht – denn du bist individuell.
+                Jede Runde zeigt ein kleines Detail, auf das es ankommt. Es gibt keinen fertigen Muster-Lebenslauf von der Stange – denn deine Situation, dein Weg und deine Ziele sind individuell.
             </p>
-             <div class="p-4 rounded-2xl bg-[#F8F4EC] border border-[#E3D9CA] text-xs text-[#2C2724]">
+            <div class="p-4 rounded-2xl bg-[#F8F4EC] border border-[#E3D9CA] text-xs text-[#2C2724]">
                 <strong>Möchtest du deine Bewerbung gemeinsam mit mir auf deine individuelle Situation abstimmen?</strong>
                 <br>
                 Schreib mir gern an <span class="font-semibold">kontakt [at] natalia-dolisni.de</span>. Ich freue mich darauf!
@@ -225,106 +216,96 @@
         const data = {
             1: {
                 bad: {
-                    title: "Vorsicht: Freizeitfoto",
-                    text: "Ein Urlaubsselfie wirkt in deutschen Bewerbungen oft unprofessionell und schnell unpassend.",
+                    title: "Vorsicht: Zu locker für den Einstieg",
+                    text: "Ein Freizeit- oder Selfie-Motiv wirkt im deutschen Bewerbungsprozess oft unpassend.",
                     color: "bg-[#FBECE9] border-[#A85244]"
                 },
                 generic: {
-                    title: "Ohne Foto",
-                    text: "Ohne Foto fehlt vielen deutschen Personalern der persönliche Eindruck. Ein Business-Porträt ist meist die bessere Wahl.",
+                    title: "Eher unruhig",
+                    text: "Wenn das Bild zu viel Ablenkung zeigt, geht der klare erste Eindruck verloren.",
                     color: "bg-[#F4EFE6] border-[#7A7068]"
                 },
                 good: {
-                    title: "Perfekt! Business-Porträt",
-                    text: "Ruhig, freundlich und klar – das passt optimal und unterstreicht deine Professionalität.",
+                    title: "Passt gut: Ruhig und klar",
+                    text: "Ein ruhiges, freundliches Porträt schafft sofort Orientierung.",
                     color: "bg-[#EAF2EC] border-[#3E5A47]"
                 }
             },
             2: {
                 bad: {
-                    title: "No-Go: Alles von der Schulzeit an",
-                    text: "Zu lang! Im Alltag liest niemand 4 Seiten Fließtext. Ein klarer tabellarischer Aufbau ist entscheidend.",
+                    title: "Häufiger Stolperstein: Fehlende Details",
+                    text: "Fehlende Unterschrift, unklare Zeiträume (statt MM/JJJJ) oder ein unruhiger Aufbau fallen schnell auf.",
                     color: "bg-[#FBECE9] border-[#A85244]"
                 },
                 generic: {
-                    title: "Sieht nach Vorlage aus",
-                    text: "Generierte Texte sind oft austauschbar und zeigen nicht, wer du wirklich bist. Passe es individuell an dich an.",
+                    title: "Zu beliebig",
+                    text: "Wenn ein Auftritt zu locker oder austauschbar wirkt, fehlt der klare rote Faden.",
                     color: "bg-[#EBF1F5] border-[#2C5E7A]"
                 },
                 good: {
-                    title: "Super! 2 klare Seiten",
-                    text: "Übersichtlich – alles Wichtige auf einen Blick. Auch auf feine Details, wie einheitliche Zeiträume (MM/JJJJ) und Unterschrift, achten Personaler.",
+                    title: "Stimmig: Klarer Aufbau",
+                    text: "Ein strukturierter, tabellarischer Lebenslauf macht es Lesenden leicht, deinen Weg zu verstehen.",
                     color: "bg-[#EAF2EC] border-[#3E5A47]"
                 }
             },
             3: {
                 bad: {
-                    title: "Bedenklich: Unruhige Umgebung",
-                    text: "Ablenkung und Chaos wirken unvorbereitet. Eine ruhige Atmosphäre und stabiles WLAN sind das A und O.",
+                    title: "Nicht nur Fakten zählen",
+                    text: "Reine Daten und Fakten reichen nicht – auch Haltung, Leidenschaft und wie du Hürden gemeistert hast, gehören dazu.",
                     color: "bg-[#FBECE9] border-[#A85244]"
                 },
                 generic: {
-                    title: "Zu trocken: Nur Fakten",
-                    text: "Es geht nicht nur um harte Fakten, sondern um deine Persönlichkeit. Zeige Leidenschaft und wie du Herausforderungen meisterst.",
+                    title: "Vorsicht vor Schablonen",
+                    text: "Generierte Sätze klingen oft austauschbar. Deine echte Geschichte macht den Unterschied.",
                     color: "bg-[#F4EFE6] border-[#7A7068]"
                 },
                 good: {
-                    title: "Sehr gut! Ruhig & authentisch",
-                    text: "Natürlicher Ton, eigene Beispiele und ein professioneller Auftritt – das überzeugt! Jetzt merkst du bestimmt, wie sehr deine Story zählt.",
+                    title: "Gut vorbereitet: Ruhig & passend",
+                    text: "Eine ruhige Umgebung, gute Technik und ein klarer Blick nach vorn, der zum Unternehmen passt, geben Sicherheit.",
                     color: "bg-[#EAF2EC] border-[#3E5A47]"
                 }
             }
         };
 
         function handleChoice(round, choice, btnEl) {
-            // Auswahl-Button hervorheben
             document.querySelectorAll(`#round-${round} .tile-btn`).forEach(b => b.classList.remove('selected'));
             btnEl.classList.add('selected');
 
-            // Feedback-Kasten anzeigen
             const feedback = document.getElementById(`feedback-${round}`);
             const title = document.getElementById(`fb-title-${round}`);
             const text = document.getElementById(`fb-text-${round}`);
             const info = data[round][choice];
 
             title.textContent = info.title;
-            title.className = `font-bold text-sm mb-1 text-${info.color.split('-')[1].replace('9','2')}`; // Textfarbe anpassen
             text.textContent = info.text;
-            feedback.className = `mt-5 cafe-card rounded-3xl p-5 border-l-4 ${info.color} animate-pulse`;
-
+            feedback.className = `mt-5 cafe-card rounded-3xl p-5 border-l-4 ${info.color}`;
             feedback.classList.remove('hidden');
         }
 
         function nextRound(current) {
-            // Aktuelle Runde ausblenden
             document.getElementById(`round-${current}`).classList.add('hidden');
-            // Nächste Runde einblenden
             const next = parseInt(current) + 1;
             document.getElementById(`round-${next}`).classList.remove('hidden');
-            // Zähler oben aktualisieren
             document.getElementById('round-counter').textContent = `Runde ${next} / 3`;
-            // Nach oben scrollen
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function showFinalResult() {
             document.getElementById('round-3').classList.add('hidden');
             document.getElementById('final-result').classList.remove('hidden');
-             window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function resetStudio() {
-             // Alle Runden und das Ergebnis auf Start setzen
-             for (let i=1; i<=3; i++) {
-                 document.getElementById(`round-${i}`).classList.add('hidden');
-                 document.getElementById(`feedback-${i}`).classList.add('hidden');
-                 // Buttons zurücksetzen
-                 document.querySelectorAll(`#round-${i} .tile-btn`).forEach(b => b.classList.remove('selected'));
-             }
-             document.getElementById('round-1').classList.remove('hidden');
-             document.getElementById('final-result').classList.add('hidden');
-             document.getElementById('round-counter').textContent = 'Runde 1 / 3';
-             window.scrollTo({ top: 0, behavior: 'smooth' });
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`round-${i}`).classList.add('hidden');
+                document.getElementById(`feedback-${i}`).classList.add('hidden');
+                document.querySelectorAll(`#round-${i} .tile-btn`).forEach(b => b.classList.remove('selected'));
+            }
+            document.getElementById('round-1').classList.remove('hidden');
+            document.getElementById('final-result').classList.add('hidden');
+            document.getElementById('round-counter').textContent = 'Runde 1 / 3';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     </script>
 </body>
